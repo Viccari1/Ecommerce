@@ -1,57 +1,48 @@
-# Projeto Loja
+# Projeto Loja (Ecommerce)
 
-Este é um projeto de Ecommerce (Comércio virtual, ou Loja virtual) feito com Python Django.
+Projeto de E-commerce / Marketplace multi-lojas desenvolvido com Python e Django.
 
 ## Tecnologias Utilizadas
-- Django
-- Python
-- Bootstrap
-- Sqlite
+- Python & Django 5.1
+- Django Role Permissions & Django Ninja
+- Bootstrap 4.5
+- SQLite
 
 ## Instalação
+
 1. Clone o repositório:
-    ```bash
-    git clone https://github.com/Viccari1/Ecommerce.git
-    ```
-2. Crie um ambiente virtual:
-    ```bash
-    python -m venv venv
-    ```
-3. Ative esse ambiente:
-    ```bash
-    # Para Windows
-    venv\Scripts\activate
+   ```bash
+   git clone https://github.com/Viccari1/Ecommerce.git
+   cd Ecommerce
+   ```
 
-    # Para Linux ou MacOS
-    source venv/bin/activate
-    ```
-4. Instale as dependências do projeto:
-    ```bash
-    pip install -r requirements.txt
-    ```
-5. Rode as migrações:
-    ```bash
-    python manage.py migrate
-    ```
+2. Crie e ative o ambiente virtual:
+   ```bash
+   python -m venv venv
+   # Windows
+   venv\Scripts\activate
+   # Linux / macOS
+   source venv/bin/activate
+   ```
 
-6. Adicione arquivo .env na pasta Ecommerce/core/:
-    ```bash
-    # Caso você não tenha a chave, execute:
-    python manage.py gerar_chave
-    SECRET_KEY = [ADICIONE A CHAVE SECRETA]
-    ```
+3. Instale as dependências:
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-7. Inicie o servidor local:
-    ```bash
-    python manage.py runserver
-    ```
+4. Configure as variáveis de ambiente:
+   - Copie `.env.example` para `.env`
+   - Gere uma chave com `python manage.py gerar_chave` e preencha `SECRET_KEY` no `.env`
+
+5. Execute as migrações e inicie o servidor:
+   ```bash
+   python manage.py migrate
+   python manage.py runserver
+   ```
 
 ## Uso
-Para acessar o site, abra o navegador e acesse: http://127.0.0.1:8000/
-
-## Licença
-Este projeto está licenciado sob uma licença Copyright, todos os direitos reservados para Andrey Viccari.
+Acesse `http://127.0.0.1:8000/` no navegador.
 
 ## Contato
-Email: viccariandrey@gmail.com <br>
-Linkedin: <a href="https://www.linkedin.com/in/andrey-viccari-3a2356290/">Andrey Viccari</a>
+- Email: viccariandrey@gmail.com
+- GitHub: [github.com/Viccari1](https://github.com/Viccari1)

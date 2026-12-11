@@ -1,37 +1,74 @@
 {% extends 'base/base.html' %}
 
-{% block titulo %} {{ product.name }} {% endblock %}
+{% block titulo %}{{ product.name }} — Projeto Loja{% endblock %}
 
 {% block content %}
-    <div class="row">
-        <div class="col-md-6">
-            <img src="{{ product.main_image.url }}" alt="{{ product.name }}" class="img-fluid rounded shadow-sm">
-        </div>
-        <div class="col-md-6">
-            <h1 class="display-4">{{ product.name }}</h1>
-            <p class="lead"><strong>Descrição:</strong> {{ product.description }}</p>
-            <p><strong>Preço:</strong> <span class="text-success">R$ {{ product.price }}</span></p>
-            <p><strong>Disponível:</strong> {{ product.stock }}</p>
-            <p><strong>Vendidos:</strong> {{ product.sold }}</p>
-            <p><strong>Avaliação:</strong> {{ product.rating }}</p>
-            <p><strong>Vendido por:</strong> <a href="{% url 'store' product.store.id %}">{{ product.store }}</a></p>
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb bg-white shadow-sm px-3 py-2 mb-0" style="border-radius: 12px;">
+            <li class="breadcrumb-item"><a href="{% url 'index' %}" class="text-primary">Vitrine</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'store' product.store.id %}" class="text-primary">{{ product.store }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
 
-            <button onClick="add_to_cart()" class="btn btn-primary btn-block btn-lg">Adicionar ao carrinho</button>
+    <div class="card border-0 shadow-sm p-4 p-md-5" style="border-radius: 20px;">
+        <div class="row align-items-center">
+            <div class="col-md-6 d-flex align-items-center justify-content-center mb-4 mb-md-0">
+                {% if product.main_image %}
+                    <div class="bg-white border rounded p-3 w-100 d-flex align-items-center justify-content-center" style="min-height: 340px; border-radius: 16px !important;">
+                        <img src="{{ product.main_image.url }}" alt="{{ product.name }}" class="img-fluid" style="max-height: 320px; object-fit: contain;">
+                    </div>
+                {% else %}
+                    <div class="bg-secondary text-white rounded d-flex align-items-center justify-content-center w-100" style="height: 320px; border-radius: 16px !important;">
+                        Sem imagem disponível
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-md-6 d-flex flex-column">
+                <div class="mb-2">
+                    <a href="{% url 'store' product.store.id %}" class="store-pill text-primary text-decoration-none">
+                        Loja: {{ product.store }}
+                    </a>
+                </div>
+                <h1 class="h2 font-weight-bold mb-2">{{ product.name }}</h1>
+                <p class="text-muted mb-4">{{ product.description }}</p>
+
+                <div class="p-3 rounded mb-4 bg-light border">
+                    <span class="small text-muted d-block">Preço unitário</span>
+                    <span class="h2 font-weight-bold text-success mb-0">R$ {{ product.price }}</span>
+                </div>
+
+                <div class="row text-center mb-4">
+                    <div class="col-4">
+                        <div class="p-2 rounded bg-light">
+                            <span class="d-block small text-muted">Estoque</span>
+                            <strong>{{ product.stock }} un.</strong>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 rounded bg-light">
+                            <span class="d-block small text-muted">Vendidos</span>
+                            <strong>{{ product.sold }}</strong>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2 rounded bg-light">
+                            <span class="d-block small text-muted">Avaliação</span>
+                            <strong>★ {{ product.rating }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                {% if product.stock > 0 %}
+                    <a href="{% url 'add_cart' product.id %}" class="btn btn-primary btn-block btn-lg font-weight-bold" style="border-radius: 12px;">
+                        Adicionar ao carrinho
+                    </a>
+                {% else %}
+                    <button type="button" class="btn btn-secondary btn-block btn-lg" style="border-radius: 12px;" disabled>
+                        Produto indisponível
+                    </button>
+                {% endif %}
+            </div>
         </div>
     </div>
-{% endblock %}
-
-{% block scripts %}
-    <script>
-        function add_to_cart() {
-            var option = confirm("Tem certeza que deseja adicionar este produto ao carrinho?");
-            if (option == true) {
-                window.location = "{% url 'add_cart' product.id %}";
-            }
-            else {
-                alert("Operação cancelada.");
-            }
-        }
-        // Add any JavaScript you need for this page here
-    </script>
 {% endblock %}

@@ -1,3 +1,11 @@
 {% extends 'base/base_form.html' %}
-{% block title %} Login {% endblock %}
-{% block titulo %} Formulário de Login {% endblock %}
+{% block title %}Login{% endblock %}
+{% block form_titulo %}Entrar na sua conta{% endblock %}
+{% block submit_label %}Entrar{% endblock %}
+{% block form_footer %}
+<hr class="my-4">
+<p class="text-center text-muted mb-0">
+    Ainda não tem uma conta?
+    <a href="{% url 'register' %}" class="text-primary font-weight-bold">Cadastre-se aqui</a>
+</p>
+{% endblock %}

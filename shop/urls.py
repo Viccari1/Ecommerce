@@ -1,10 +1,11 @@
-from .views import index, product, store, add_cart, cart
+from .views import index, product, store, add_cart, remove_cart, cart
 from django.urls import path
 
 urlpatterns = [
     path('', index, name='index'),
-    path('produto/<id>', product, name='product'),
-    path('loja/<id>', store, name='store'),
+    path('produto/<int:id>', product, name='product'),
+    path('loja/<int:id>', store, name='store'),
     path('carrinho/', cart, name='cart'),
-    path('carrinho/adicionar/<id>', add_cart, name='add_cart'),
+    path('carrinho/adicionar/<int:id>', add_cart, name='add_cart'),
+    path('carrinho/remover/<int:id>', remove_cart, name='remove_cart'),
 ]

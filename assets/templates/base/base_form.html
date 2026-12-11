@@ -1,44 +1,27 @@
-{% load permission_tags %}
-{% load static %}
+{% extends 'base/base.html' %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}template{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
-    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
-    <div class="container mt-5">
-        <div class="row justify-content-center">
-            <div class="col-md-8">
-                <div class="card shadow-sm border-dark">
-                    <div class="card-header bg-primary text-white">
-                        <h1 class="h3 mb-0">{% block titulo %}titulo do formulário{% endblock %}</h1>
+{% block titulo %}{% block title %}Formulário{% endblock %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center my-3">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0 overflow-hidden" style="border-radius: 18px;">
+            <div class="card-header text-white py-3 px-4 border-0" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 70%, #2563eb 100%);">
+                <h1 class="h4 font-weight-bold mb-0">{% block form_titulo %}Título do formulário{% endblock %}</h1>
+            </div>
+            <div class="card-body p-4 bg-white">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-flex justify-content-end mt-4">
+                        <button type="submit" class="btn btn-primary px-4 font-weight-bold" style="border-radius: 10px;">
+                            {% block submit_label %}Salvar{% endblock %}
+                        </button>
                     </div>
-                    <div class="card-body">
-                        <form method="post" enctype="multipart/form-data">
-                            {% csrf_token %}
-                            {{ form.as_p }}
-                            <div class="text-right">
-                                <button type="submit" class="btn btn-success">Salvar</button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
+                </form>
+                {% block form_footer %}{% endblock %}
             </div>
         </div>
     </div>
-    <footer class="bg-white text-center py-3 mt-4">
-        <p>&copy; 2024 - 2025. Andrey Viccari. Todos os direitos reservados.</p>
-    </footer>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-    {% block scripts %}
-    
-    {% endblock %}
-</body>
-</html>
+</div>
+{% endblock %}

@@ -29,7 +29,7 @@ class UserForm(UserCreationForm):
     role = forms.ChoiceField(
         choices=[('client', 'Cliente'), ('seller', 'Vendedor')], initial='client',
         widget=forms.RadioSelect(attrs={'class': 'input-group-pretend'}),
-        label="Qual o tipo de conta você deseja criar? (ESTÁ OPÇÃO NÃO PODE SER MUDADA FUTURAMENTE!)")
+        label="Qual o tipo de conta você deseja criar? (ESTA OPÇÃO NÃO PODE SER MUDADA FUTURAMENTE!)")
     
     password1 = forms.CharField(label='Senha', widget=forms.PasswordInput(attrs={'class': 'form-control'}))
     password2 = forms.CharField(label='Confirme sua senha', widget=forms.PasswordInput(attrs={'class': 'form-control'}))

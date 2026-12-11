@@ -1,48 +1,49 @@
-{% extends 'base/base.html' %} 
-{% block titulo %} Carrinho de Compras {% endblock %} 
+{% extends 'base/base.html' %}
+{% block titulo %} Carrinho de Compras {% endblock %}
 {% block content %}
-<div class="container mt-5">
+<div class="container mt-4">
   <h2 class="mb-4">Seu Carrinho</h2>
   <div class="row">
     {% for product in products %}
     <div class="col-md-4 mb-4">
-      <div class="card h-100">
+      <div class="card h-100 shadow-sm">
         <div class="card-body">
           <h5 class="card-title">{{ product.name }}</h5>
-          <p class="card-text">{{ product.description }}</p>
-          <p class="card-text">
-            <strong>Preço:</strong> R$ {{ product.price }}
+          <p class="card-text text-muted small">{{ product.description|truncatechars:100 }}</p>
+          <p class="card-text mb-1">
+            <strong>Preço unitário:</strong> R$ {{ product.price }}
           </p>
-          <p class="card-text">
+          <p class="card-text mb-1">
             <strong>Quantidade:</strong> {{ product.quantity }}
           </p>
+          <p class="card-text text-success mb-0">
+            <strong>Subtotal:</strong> R$ {{ product.subtotal }}
+          </p>
         </div>
-        <div class="card-footer d-flex justify-content-between">
-          <button
-            class="btn btn-danger"
-            onclick="removeFromCart({{ product.id }})"
-          >
-            Remover do Carrinho
-          </button>
-          <button class="btn btn-primary" onclick="addToCart({{ product.id }})">
+        <div class="card-footer bg-white d-flex justify-content-between">
+          <a href="{% url 'remove_cart' product.id %}" class="btn btn-outline-danger btn-sm">
+            Remover
+          </a>
+          <a href="{% url 'add_cart' product.id %}" class="btn btn-primary btn-sm">
             Adicionar Mais
-          </button>
+          </a>
         </div>
       </div>
     </div>
     {% empty %}
     <div class="col-12">
-      <p class="text-center">Seu carrinho está vazio.</p>
+      <p class="text-center text-muted">Seu carrinho está vazio.</p>
     </div>
     {% endfor %}
   </div>
-  <div class="mt-4">
-    <a href="#" class="btn btn-success btn-lg">
-      Finalizar Compra
+
+  {% if products %}
+  <div class="mt-4 d-flex flex-wrap align-items-center justify-content-between bg-white p-4 rounded shadow-sm">
+    <h4 class="mb-0">Total: <span class="text-success">R$ {{ total }}</span></h4>
+    <a href="{% url 'index' %}" class="btn btn-outline-secondary">
+      Continuar Comprando
     </a>
+  </div>
+  {% endif %}
 </div>
-{% endblock %} {% block scripts %}
-<script>
-  // Add any JavaScript you need for this page here
-</script>
 {% endblock %}

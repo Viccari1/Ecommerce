@@ -1,33 +1,97 @@
 {% extends 'base/base.html' %}
 
-{% block titulo %} Lojinha {% endblock %}
+{% block titulo %}Projeto Loja — Marketplace{% endblock %}
 
 {% block content %}
-    <div class="container mt-5">
-        <h1 class="display-4">Bem-vindo ao Projeto Loja</h1>
-        <p class="lead">Aqui você encontra os melhores produtos!</p>
-    </div>
-    <div class="container mt-5 row">
-        {% for product in products %}
-            <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
-                <a href="{% url 'product' product.id %}" style="style: inherit">
-                    <div class="card h-100 shadow-sm bg-white rounded border-primary">
-                        <img src="{{ product.main_image.url }}" alt="{{ product.name }}" class="card-img-top">
-                        <div class="card-body">
-                            <h5 class="card-title">{{ product.name }}</h5>
-                            <p class="card-text">{{ product.description }}</p>
-                            <p class="card-text font-weight-bold">{{ product.price }}</p>
-                            <p class="card-text">{{ product.store }}</p>
+    <!-- HERO BANNER -->
+    <section class="hero-banner p-4 p-md-5 mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <span class="hero-badge mb-3">Marketplace Multi-Lojas</span>
+                <h1 class="display-4 font-weight-bold mb-3" style="font-size: 2.4rem; line-height: 1.15;">
+                    Encontre os melhores produtos em um só lugar
+                </h1>
+                <p class="text-white-50 mb-4" style="max-width: 560px; font-size: 1.05rem;">
+                    Explore ofertas de lojas locais, compare detalhes e adicione seus itens favoritos ao carrinho com praticidade.
+                </p>
+
+                <form method="get" action="{% url 'index' %}" class="hero-search" style="max-width: 500px;">
+                    <div class="input-group shadow-sm">
+                        <input
+                            type="text"
+                            name="q"
+                            value="{{ query|default:'' }}"
+                            class="form-control"
+                            placeholder="Buscar produto ou loja..."
+                            aria-label="Buscar produto ou loja"
+                        >
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="submit">Buscar</button>
                         </div>
                     </div>
-                </a>
+                </form>
             </div>
-        {% empty %}
-            <p class="text-muted">Nenhum produto encontrado. Se isso parecer estranho, contate o Administrador da página.</p>
-        {% endfor %}
-    </div>
-{% endblock %}
+        </div>
+    </section>
 
-{% block scripts %}
+    <!-- PRODUTOS -->
+    <section>
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="h4 font-weight-bold mb-1">
+                    {% if query %}
+                        Resultados para "{{ query }}"
+                    {% else %}
+                        Produtos em destaque
+                    {% endif %}
+                </h2>
+                <p class="text-muted small mb-0">
+                    {{ products|length }} produto(s) disponível(is)
+                    {% if query %}
+                        · <a href="{% url 'index' %}" class="text-primary font-weight-bold">Limpar busca</a>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
 
+        <div class="row">
+            {% for product in products %}
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3 mb-4">
+                    <a href="{% url 'product' product.id %}" class="text-decoration-none text-dark d-block h-100">
+                        <div class="card h-100 shadow-sm bg-white product-card">
+                            {% if product.main_image %}
+                                <div class="product-img-wrap">
+                                    <img src="{{ product.main_image.url }}" alt="{{ product.name }}" class="img-fluid" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+                                </div>
+                            {% else %}
+                                <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 210px;">
+                                    Sem imagem
+                                </div>
+                            {% endif %}
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="mb-2">
+                                    <span class="store-pill">{{ product.store }}</span>
+                                </div>
+                                <h3 class="h6 font-weight-bold mb-1">{{ product.name }}</h3>
+                                <p class="card-text text-muted small flex-grow-1 mb-3">{{ product.description|truncatechars:80 }}</p>
+                                <div class="d-flex align-items-center justify-content-between pt-2 border-top">
+                                    <span class="price-tag">R$ {{ product.price }}</span>
+                                    <span class="text-primary small font-weight-bold">Ver →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="bg-white rounded p-5 text-center shadow-sm border">
+                        <p class="text-muted mb-2">Nenhum produto encontrado.</p>
+                        {% if query %}
+                            <a href="{% url 'index' %}" class="btn btn-outline-primary btn-sm">Ver todos os produtos</a>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
 {% endblock %}

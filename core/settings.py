@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 import os
+import sys
 from dotenv import load_dotenv
 
 # Load environment variables
@@ -28,12 +29,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = os.environ.get('SECRET_KEY')
 
 if SECRET_KEY is None:
-    raise ValueError("Uma chave não foi definida. Execute python gerar_chave.py para gerar uma chave. Adicione a mesma em um arquivo .env na pasta core do projeto.")
+    if 'gerar_chave' in sys.argv:
+        SECRET_KEY = 'temporary-key-for-gerar-chave'
+    else:
+        raise ValueError("Uma chave não foi definida. Execute python manage.py gerar_chave para gerar uma chave. Adicione a mesma em um arquivo .env na raiz do projeto.")
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get('DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip()
+    for host in os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
+    if host.strip()
+]
 
 
 # Application definition
@@ -46,6 +54,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rolepermissions',
+    'core',
     'assets', # Pasta responsável por abrigar static e media, ou até mesmo templates em algum momento futuro
     'users',
     'payments',
