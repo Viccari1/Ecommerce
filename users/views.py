@@ -1,4 +1,5 @@
 from django.shortcuts import render, redirect
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 from .forms import UserForm, LoginForm
 from .models import User
@@ -48,7 +49,7 @@ def login_view(request):
         if form.is_valid():
             email = form.cleaned_data.get('email')
             password = form.cleaned_data.get('password')
-            user_obj = User.objects.filter(email=email).first()
+            user_obj = User.objects.filter(email__iexact=email).first()
             user = (
                 authenticate(username=user_obj.username, password=password)
                 if user_obj is not None
@@ -56,6 +57,11 @@ def login_view(request):
             )
             if user is not None:
                 login(request, user)
+                next_url = request.POST.get('next') or request.GET.get('next')
+                if next_url and url_has_allowed_host_and_scheme(
+                    next_url, allowed_hosts={request.get_host()}
+                ):
+                    return redirect(next_url)
                 return redirect('index')
             form.add_error(None, "Email ou senha incorretos.")
 
