@@ -38,11 +38,19 @@
   </div>
 
   {% if products %}
-  <div class="mt-4 d-flex flex-wrap align-items-center justify-content-between bg-white p-4 rounded shadow-sm">
+  <div class="mt-4 d-flex flex-wrap align-items-center justify-content-between bg-white p-4 rounded shadow-sm" style="gap: 1rem;">
     <h4 class="mb-0">Total: <span class="text-success">R$ {{ total }}</span></h4>
-    <a href="{% url 'index' %}" class="btn btn-outline-secondary">
-      Continuar Comprando
-    </a>
+    <div class="d-flex flex-wrap" style="gap: 0.75rem;">
+      <a href="{% url 'index' %}" class="btn btn-outline-secondary" style="border-radius: 10px;">
+        Continuar Comprando
+      </a>
+      <form method="post" action="{% url 'checkout' %}" class="m-0">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-success font-weight-bold px-4" style="border-radius: 10px;">
+          Finalizar Compra
+        </button>
+      </form>
+    </div>
   </div>
   {% endif %}
 </div>

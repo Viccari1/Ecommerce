@@ -223,3 +223,12 @@ a {
 [data-theme="dark"] .dropdown-item:hover {
     background-color: var(--card-soft-bg);
 }
+
+[data-theme="dark"] .table {
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .table td,
+[data-theme="dark"] .table th {
+    border-color: var(--border-subtle);
+}

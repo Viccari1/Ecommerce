@@ -49,11 +49,15 @@
                             <div class="dropdown-menu dropdown-menu-right shadow-sm border-0" aria-labelledby="navbarDropdown">
                                 {% if user|has_role:'seller' %}
                                     <a href="{% url 'my_store' %}" class="dropdown-item">Minha loja</a>
+                                    <a href="{% url 'received_orders' %}" class="dropdown-item">Ver pedidos recebidos</a>
                                 {% elif user|has_role:'client' %}
                                     <a href="{% url 'cart' %}" class="dropdown-item">Ver carrinho</a>
                                 {% endif %}
                                 <div class="dropdown-divider"></div>
-                                <a href="{% url 'logout' %}" class="dropdown-item text-danger">Sair</a>
+                                <form method="post" action="{% url 'logout' %}" class="m-0">
+                                    {% csrf_token %}
+                                    <button type="submit" class="dropdown-item text-danger" style="cursor: pointer;">Sair</button>
+                                </form>
                             </div>
                         </li>
                     {% else %}

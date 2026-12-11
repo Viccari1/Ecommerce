@@ -1,5 +1,8 @@
-from django.db.models import Q
+from django.db import transaction
+from django.db.models import F, Q
 from django.shortcuts import render, redirect, get_object_or_404
+from django.views.decorators.http import require_POST
+from payments.models import Order, OrderItem
 from store_admin.models import Product, Store
 from core.utils import redirect_to_login
 
@@ -90,3 +93,46 @@ def remove_cart(request, id):
             request.session['cart'] = raw_cart
             request.session.modified = True
     return redirect('cart')
+
+
+@redirect_to_login
+@require_POST
+def checkout(request):
+    raw_cart = request.session.get('cart', {})
+    if not isinstance(raw_cart, dict) or not raw_cart:
+        return redirect('cart')
+
+    with transaction.atomic():
+        products_qs = Product.objects.select_for_update().select_related('store').filter(
+            id__in=[int(k) for k in raw_cart.keys()]
+        )
+        items_to_create = []
+        total = 0
+
+        for prod in products_qs:
+            qty = int(raw_cart.get(str(prod.id), 0))
+            if qty > 0 and prod.stock >= qty:
+                total += prod.price * qty
+                items_to_create.append((prod, qty))
+
+        if not items_to_create:
+            return redirect('cart')
+
+        order = Order.objects.create(buyer=request.user, total=total, status='confirmado')
+        for prod, qty in items_to_create:
+            OrderItem.objects.create(
+                order=order,
+                product=prod,
+                store=prod.store,
+                quantity=qty,
+                unit_price=prod.price,
+            )
+            Product.objects.filter(id=prod.id).update(
+                stock=F('stock') - qty,
+                sold=F('sold') + qty,
+            )
+
+        request.session['cart'] = {}
+        request.session.modified = True
+
+    return render(request, 'shop/order_success.html', {'order': order})

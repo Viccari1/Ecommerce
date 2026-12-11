@@ -1,0 +1,10 @@
+{% extends 'base/base_form.html' %}
+{% block title %}Editar Produto{% endblock %}
+{% block form_titulo %}Editar Produto: {{ product.name }}{% endblock %}
+{% block submit_label %}Salvar alterações{% endblock %}
+{% block form_footer %}
+<hr class="my-4">
+<p class="text-center mb-0">
+    <a href="{% url 'my_store' %}" class="text-primary font-weight-bold">← Voltar para Minha Loja</a>
+</p>
+{% endblock %}

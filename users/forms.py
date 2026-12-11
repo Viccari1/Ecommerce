@@ -35,14 +35,5 @@ class UserForm(UserCreationForm):
     password2 = forms.CharField(label='Confirme sua senha', widget=forms.PasswordInput(attrs={'class': 'form-control'}))
 
 class LoginForm(forms.Form):
-    email = forms.CharField(label='Email', widget=forms.EmailInput(attrs={'autofocus': True, 'class': 'form-control'}))
+    email = forms.EmailField(label='Email', widget=forms.EmailInput(attrs={'autofocus': True, 'class': 'form-control'}))
     password = forms.CharField(label='Senha', widget=forms.PasswordInput(attrs={'class': 'form-control'}))
-
-    def clear_email(self):
-        email = self.cleaned_data.get('email')
-
-        try:
-            get_user_model().objects.get(email=email)
-        except get_user_model().DoesNotExist:
-            raise forms.ValidationError('Email não cadastrado!')
-        return email

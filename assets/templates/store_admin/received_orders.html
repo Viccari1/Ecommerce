@@ -1,0 +1,54 @@
+{% extends 'base/base.html' %}
+
+{% block titulo %}Pedidos Recebidos — {{ store.name }}{% endblock %}
+
+{% block content %}
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 font-weight-bold mb-1">Pedidos Recebidos</h1>
+            <p class="text-muted small mb-0">Loja: {{ store.name }}</p>
+        </div>
+        <a href="{% url 'my_store' %}" class="btn btn-outline-primary btn-sm font-weight-bold" style="border-radius: 10px;">
+            ← Voltar para Minha Loja
+        </a>
+    </div>
+
+    {% if order_items %}
+        <div class="card border-0 shadow-sm overflow-hidden" style="border-radius: 16px;">
+            <div class="table-responsive">
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>Pedido</th>
+                            <th>Produto</th>
+                            <th>Comprador</th>
+                            <th>Qtd.</th>
+                            <th>Valor Unit.</th>
+                            <th>Subtotal</th>
+                            <th>Status</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in order_items %}
+                            <tr>
+                                <td class="font-weight-bold">#{{ item.order.id }}</td>
+                                <td>{{ item.product.name }}</td>
+                                <td>{{ item.order.buyer.username }}</td>
+                                <td>{{ item.quantity }}</td>
+                                <td>R$ {{ item.unit_price }}</td>
+                                <td class="text-success font-weight-bold">R$ {{ item.subtotal }}</td>
+                                <td><span class="store-pill">{{ item.order.get_status_display }}</span></td>
+                                <td class="small text-muted">{{ item.order.created_at|date:"d/m/Y H:i" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% else %}
+        <div class="card border-0 shadow-sm p-5 text-center" style="border-radius: 16px;">
+            <p class="text-muted mb-0">Nenhum pedido recebido até o momento.</p>
+        </div>
+    {% endif %}
+{% endblock %}
